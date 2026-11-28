@@ -16,7 +16,7 @@ which words you get.
 ```bash
 git clone https://github.com/JoeKarlsson/linger.git
 cd linger
-open index.html
+python3 -m http.server 8000   # then open http://localhost:8000
 ```
 
 ## Writing a poem
@@ -27,6 +27,8 @@ marked `^` comes when you pause, and a word marked `~` comes only if you stay.
 ```js
 "~the call ^came ~at five-forty: no school.",
 ```
+
+A new poem also needs its `poem.html?p=<slug>` line in `sitemap.xml`.
 
 ## Development
 

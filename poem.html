@@ -23,7 +23,7 @@
 <body>
 
 <header class="bar wrap">
-  <a href="index.html" class="mono">LINGER</a>
+  <a href="/" class="mono">LINGER</a>
   <nav class="mono"><a href="about.html">ABOUT</a></nav>
 </header>
 
@@ -41,7 +41,7 @@
 
   <p class="end mono wrap">END. IF YOU MISSED ANYTHING, GO BACK UP SLOWLY.</p>
 
-  <a class="next wrap" id="next" href="index.html">
+  <a class="next wrap" id="next" href="/">
     <span class="mono" id="next-label">NEXT</span>
     <span class="next-title" id="next-title"></span>
   </a>
@@ -51,7 +51,7 @@
   <a href="https://joekarlsson.com">JOEKARLSSON.COM ↗</a>
   <a href="https://github.com/JoeKarlsson/linger">SOURCE ON GITHUB ↗</a>
   <span>LINGER, 2026</span>
-  <a href="index.html">ALL POEMS →</a>
+  <a href="/">ALL POEMS →</a>
 </footer>
 
 <div class="meter mono" aria-hidden="true"><span id="state">STILL</span> <span id="speed">0</span> PX/S</div>
@@ -74,6 +74,11 @@ const poem = POEMS[index];
 const next = POEMS[(index + 1) % POEMS.length];
 
 document.title = `${poem.title} · linger`;
+// Each poem is its own page at poem.html?p=<slug>, so the canonical can only be set once the slug is known.
+const canonical = document.createElement("link");
+canonical.rel = "canonical";
+canonical.href = `https://linger.joekarlsson.com/poem.html?p=${poem.slug}`;
+document.head.append(canonical);
 document.getElementById("title").textContent = poem.title;
 document.getElementById("kicker").textContent =
   `${String(index + 1).padStart(2, "0")} / ${String(POEMS.length).padStart(2, "0")}`;
