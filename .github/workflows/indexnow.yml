@@ -1,0 +1,18 @@
+name: IndexNow
+
+# Pages builds this site straight from main. Once a build is published, IndexNow
+# (Bing, Yandex and others) recrawls every page in the sitemap.
+on:
+  page_build:
+
+permissions: {}
+
+jobs:
+  indexnow:
+    if: github.event.build.status == 'built'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: JoeKarlsson/.github/indexnow/submit@7efbc74c5aad78d4eb293b6f3d3f9f8bacd05e30
+        with:
+          host: linger.joekarlsson.com
+          key: bb165afadb1ced78a59aac24354a97e2
