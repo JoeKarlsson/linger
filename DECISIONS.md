@@ -2,6 +2,13 @@
 
 Design verdicts Joe gave, newest first. Read before changing the look.
 
+## 2026-12-04: the 404 page, C
+
+The 404 shows one poem picked at random on each visit: its first stanza sits under marker
+and uncovers while the reader holds still, with a link to keep reading, then the other six
+poems as the home page's rows. Picked over A (the first three poems in reading order) and
+B (all seven listed). No poem is called popular: linger has too few visits to rank by.
+
 ## 2026-11-19: marker rebrand, B + D
 
 Five options built on Lera Lesyk's Stop-Motion Highlighter (brik.space): A highlighter
