@@ -295,7 +295,7 @@ a:hover, a:focus-visible { text-decoration: underline; text-underline-offset: 0.
 .bar a, .foot a { display: inline-flex; align-items: center; min-height: 24px; }
 @media (pointer: coarse) {
   .bar { padding-block: env(safe-area-inset-top, 0px) 0; }
-  .bar a, .foot a { min-height: 44px; }
+  .bar a, .foot a { min-height: 44px; min-width: 44px; justify-content: center; }
   .foot { row-gap: 0; padding-top: 6px; }
 }
 
