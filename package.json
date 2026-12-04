@@ -1,4 +1,5 @@
 {
+  "name": "linger",
   "private": true,
   "type": "module",
   "scripts": {
