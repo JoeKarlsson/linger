@@ -33,8 +33,8 @@ A new poem also needs its `poem.html?p=<slug>` line in `sitemap.xml` and its row
 
 ## Development
 
-There is no build. `node --test tests/*.test.mjs` checks that the 404's poem list
-matches `poems.js`. GitHub Pages serves `main` at the custom domain in `CNAME`, so a
+There is no build. `npm install && npm test` checks that the 404's poem list matches
+`poems.js` and that the 404 doesn't shift as it loads (Playwright, Chromium). GitHub Pages serves `main` at the custom domain in `CNAME`, so a
 push to `main` is a deploy.
 
 ## License

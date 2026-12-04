@@ -11,6 +11,9 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="https://linger.joekarlsson.com/style.css">
 <script src="/analytics.js" defer></script>
+<!-- Blocking, so the swap below runs before the first paint and the list never jumps -->
+<script src="https://linger.joekarlsson.com/poems.js"></script>
+<script src="https://linger.joekarlsson.com/marker.js"></script>
 </head>
 <body>
 
@@ -32,7 +35,7 @@
     <!-- design-ok: linger's mono links all end in an arrow (home, about, footer) -->
     <p class="mono"><a id="keep" href="https://linger.joekarlsson.com/">KEEP READING →</a></p>
   </section>
-  <p class="wrap mono others-head" id="others-head">ALL SEVEN</p>
+  <h2 class="wrap mono others-head" id="others-head">ALL SEVEN</h2>
   <!-- Every poem, so the list shows without JavaScript; tests/not-found.test.mjs keeps it in step with poems.js -->
   <ol class="index others" id="index">
     <li><a class="row wrap" href="https://linger.joekarlsson.com/poem.html?p=the-lake">
@@ -71,18 +74,6 @@
       <span class="mono row-meta">12 LINES</span>
     </a></li>
   </ol>
-</main>
-
-<footer class="foot wrap mono">
-  <!-- design-ok: the site-wide footer, unchanged; its arrows mark outside and internal links -->
-  <a href="https://joekarlsson.com">JOEKARLSSON.COM ↗</a>
-  <a href="https://github.com/JoeKarlsson/linger">SOURCE ON GITHUB ↗</a>
-  <span>LINGER, 2026</span>
-  <a href="https://linger.joekarlsson.com/">ALL POEMS →</a>
-</footer>
-
-<script src="https://linger.joekarlsson.com/poems.js"></script>
-<script src="https://linger.joekarlsson.com/marker.js"></script>
 <script>
 // One poem at random each visit waits under marker; the list becomes the other six.
 const pick = POEMS[Math.floor(Math.random() * POEMS.length)];
@@ -109,5 +100,15 @@ function uncover() {
 addEventListener("scroll", uncover, { passive: true });
 uncover();
 </script>
+</main>
+
+<footer class="foot wrap mono">
+  <!-- design-ok: the site-wide footer, unchanged; its arrows mark outside and internal links -->
+  <a href="https://joekarlsson.com">JOEKARLSSON.COM ↗</a>
+  <a href="https://github.com/JoeKarlsson/linger">SOURCE ON GITHUB ↗</a>
+  <span>LINGER, 2026</span>
+  <a href="https://linger.joekarlsson.com/">ALL POEMS →</a>
+</footer>
+
 </body>
 </html>
