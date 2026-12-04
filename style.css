@@ -138,6 +138,13 @@ a:hover, a:focus-visible { text-decoration: underline; text-underline-offset: 0.
   .row-meta { grid-column: 2; }
 }
 
+/* 404: one poem's first stanza waits under marker, then the rest of the book */
+.waiting { padding-block: 9vh 10vh; border-bottom: var(--rule); }
+.waiting .lines { margin: 0 0 2.4rem; font-size: clamp(1.4rem, 3.6vw, 2.6rem); }
+.waiting .mono { margin: 0; }
+.others-head { margin: 0; padding-block: 1.2rem; border-bottom: var(--rule); }
+.others .row-title { font-size: clamp(2rem, 6vw, 4.5rem); }
+
 /* Next poem link at the end of each poem */
 .next {
   display: grid;

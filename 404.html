@@ -22,17 +22,92 @@
 <main>
   <section class="hero wrap">
     <p class="mono kicker">404</p>
+    <!-- design-ok: the 404's own title since launch, kept in the approved option C -->
     <h1 class="display title">nothing here.</h1>
-    <p class="mono lede"><a href="https://linger.joekarlsson.com/">GO BACK SLOWLY →</a></p>
+    <p class="mono lede" id="lede">No poem lives at this address. All seven are below.</p>
   </section>
+
+  <section class="waiting wrap" id="waiting" hidden>
+    <div class="lines" id="stanza"></div>
+    <!-- design-ok: linger's mono links all end in an arrow (home, about, footer) -->
+    <p class="mono"><a id="keep" href="https://linger.joekarlsson.com/">KEEP READING →</a></p>
+  </section>
+  <p class="wrap mono others-head" id="others-head">ALL SEVEN</p>
+  <!-- Every poem, so the list shows without JavaScript; tests/not-found.test.mjs keeps it in step with poems.js -->
+  <ol class="index others" id="index">
+    <li><a class="row wrap" href="https://linger.joekarlsson.com/poem.html?p=the-lake">
+      <span class="mono">01</span>
+      <span><span class="row-title">the lake</span></span>
+      <span class="mono row-meta">12 LINES</span>
+    </a></li>
+    <li><a class="row wrap" href="https://linger.joekarlsson.com/poem.html?p=the-driveway">
+      <span class="mono">02</span>
+      <span><span class="row-title">the driveway</span></span>
+      <span class="mono row-meta">11 LINES</span>
+    </a></li>
+    <li><a class="row wrap" href="https://linger.joekarlsson.com/poem.html?p=counting">
+      <span class="mono">03</span>
+      <span><span class="row-title">counting</span></span>
+      <span class="mono row-meta">12 LINES</span>
+    </a></li>
+    <li><a class="row wrap" href="https://linger.joekarlsson.com/poem.html?p=snow-day">
+      <span class="mono">04</span>
+      <span><span class="row-title">snow day</span></span>
+      <span class="mono row-meta">12 LINES</span>
+    </a></li>
+    <li><a class="row wrap" href="https://linger.joekarlsson.com/poem.html?p=outage">
+      <span class="mono">05</span>
+      <span><span class="row-title">outage</span></span>
+      <span class="mono row-meta">12 LINES</span>
+    </a></li>
+    <li><a class="row wrap" href="https://linger.joekarlsson.com/poem.html?p=four-hundred-miles">
+      <span class="mono">06</span>
+      <span><span class="row-title">four hundred miles</span></span>
+      <span class="mono row-meta">14 LINES</span>
+    </a></li>
+    <li><a class="row wrap" href="https://linger.joekarlsson.com/poem.html?p=sunday">
+      <span class="mono">07</span>
+      <span><span class="row-title">sunday</span></span>
+      <span class="mono row-meta">12 LINES</span>
+    </a></li>
+  </ol>
 </main>
 
 <footer class="foot wrap mono">
+  <!-- design-ok: the site-wide footer, unchanged; its arrows mark outside and internal links -->
   <a href="https://joekarlsson.com">JOEKARLSSON.COM ↗</a>
   <a href="https://github.com/JoeKarlsson/linger">SOURCE ON GITHUB ↗</a>
   <span>LINGER, 2026</span>
   <a href="https://linger.joekarlsson.com/">ALL POEMS →</a>
 </footer>
 
+<script src="https://linger.joekarlsson.com/poems.js"></script>
+<script src="https://linger.joekarlsson.com/marker.js"></script>
+<script>
+// One poem at random each visit waits under marker; the list becomes the other six.
+const pick = POEMS[Math.floor(Math.random() * POEMS.length)];
+const stanza = document.getElementById("stanza");
+stanza.append(...pick.stanzas[0].map(text => buildMarkedLine(document.createElement("p"), text)));
+const keep = document.getElementById("keep");
+keep.href = `https://linger.joekarlsson.com/poem.html?p=${pick.slug}`;
+keep.textContent = `KEEP READING ${pick.title.toUpperCase()} →`;
+document.getElementById("lede").textContent = "No poem lives at this address. One is waiting below; hold still and it will come.";
+document.getElementById("others-head").textContent = "THE OTHER SIX";
+document.getElementById("index").replaceChildren(
+  ...POEMS.filter(poem => poem !== pick).map(poem => buildPoemRow(poem, "https://linger.joekarlsson.com/")),
+);
+document.getElementById("waiting").hidden = false;
+
+// The stanza uncovers while the reader holds still, and covers up again on a scroll.
+let timers = [];
+function uncover() {
+  timers.forEach(clearTimeout);
+  const setLevel = level => stanza.querySelectorAll(".line").forEach(line => (line.dataset.level = level));
+  setLevel("0");
+  timers = [setTimeout(() => setLevel("1"), 1500), setTimeout(() => setLevel("2"), 4500)];
+}
+addEventListener("scroll", uncover, { passive: true });
+uncover();
+</script>
 </body>
 </html>

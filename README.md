@@ -28,12 +28,14 @@ marked `^` comes when you pause, and a word marked `~` comes only if you stay.
 "~the call ^came ~at five-forty: no school.",
 ```
 
-A new poem also needs its `poem.html?p=<slug>` line in `sitemap.xml`.
+A new poem also needs its `poem.html?p=<slug>` line in `sitemap.xml` and its row in
+`404.html`, which lists every poem so the list shows without JavaScript.
 
 ## Development
 
-There are no tests or build. GitHub Pages serves `main` at the custom domain in
-`CNAME`, so a push to `main` is a deploy.
+There is no build. `node --test tests/*.test.mjs` checks that the 404's poem list
+matches `poems.js`. GitHub Pages serves `main` at the custom domain in `CNAME`, so a
+push to `main` is a deploy.
 
 ## License
 

@@ -23,6 +23,21 @@ function buildMarkedLine(el, text) {
   return el;
 }
 
+// One poem's row in a poem list (home page, 404): number, title, first line under marker,
+// line count. `base` prefixes the link; the 404 needs absolute ones.
+function buildPoemRow(poem, base = "") {
+  const li = document.createElement("li");
+  li.innerHTML = `
+    <a class="row wrap" href="${base}poem.html?p=${poem.slug}">
+      <span class="mono">${String(POEMS.indexOf(poem) + 1).padStart(2, "0")}</span>
+      <span><span class="row-title"></span><span class="row-first"></span></span>
+      <span class="mono row-meta">${poem.stanzas.flat().length} LINES</span>
+    </a>`;
+  li.querySelector(".row-title").textContent = poem.title;
+  buildMarkedLine(li.querySelector(".row-first"), poem.stanzas[0][0]);
+  return li;
+}
+
 // Static markup: <p data-words="~the ^snow ..." data-level="1">plain text for no-JS</p>
 document.querySelectorAll("[data-words]").forEach(el => buildMarkedLine(el, el.dataset.words));
 
