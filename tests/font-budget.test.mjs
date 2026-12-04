@@ -1,6 +1,7 @@
 // Fonts use font-display: optional, so a font still loading at first paint is dropped for that
 // page view. On a slow phone (150 ms, 1.6 Mbps) the 90 KB variable Archivo always missed it,
-// and 38 KB of static cuts still landed about 30 ms after first paint; 30 KB arrives in time.
+// and 38 KB of static cuts still landed about 30 ms after first paint. At 30 KB, Archivo drew on
+// 14 of 16 slow loads (2026-12-04); keep the preloads at or under that.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, statSync } from "node:fs";
