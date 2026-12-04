@@ -90,7 +90,7 @@ a:hover, a:focus-visible { text-decoration: underline; text-underline-offset: 0.
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding-block: calc(14px + env(safe-area-inset-top, 0px)) 14px;
+  padding-block: calc(10px + env(safe-area-inset-top, 0px)) 10px;
   border-bottom: var(--rule);
 }
 
@@ -283,9 +283,17 @@ a:hover, a:focus-visible { text-decoration: underline; text-underline-offset: 0.
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: 12px 24px;
-  padding-block: 20px calc(64px + env(safe-area-inset-bottom, 0px));
+  align-items: center;
+  gap: 3px 24px;
+  padding-block: 16px calc(64px + env(safe-area-inset-bottom, 0px));
   border-top: var(--rule);
+}
+/* Links grow into the bar's padding, so the bar keeps its height: 24px for a mouse, 44px for a finger */
+.bar a, .foot a { display: inline-flex; align-items: center; min-height: 24px; }
+@media (pointer: coarse) {
+  .bar { padding-block: env(safe-area-inset-top, 0px) 0; }
+  .bar a, .foot a { min-height: 44px; }
+  .foot { row-gap: 0; padding-top: 6px; }
 }
 
 /* Speed meter and the one-time whisper */
