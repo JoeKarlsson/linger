@@ -15,9 +15,8 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/ibm-plex-mono-500-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script src="/analytics.js" defer></script>
 </head>
@@ -34,7 +33,12 @@
     <p class="mono lede" id="lede" data-words="~Poems ~for ~the ~in-between ~hours. Stay a while, ^and ^the ^words ^will ^come.">Poems for the in-between hours. Stay a while, and the words will come.</p>
   </section>
 
+  <!-- Blocking and above the list, so the lede is marked and the list built before anything
+       below them is parsed: the footer never jumps -->
+  <script src="poems.js"></script>
+  <script src="marker.js"></script>
   <ol class="index" id="index"></ol>
+  <script>document.getElementById("index").append(...POEMS.map(poem => buildPoemRow(poem)));</script>
 </main>
 
 <footer class="foot wrap mono">
@@ -44,11 +48,7 @@
   <a href="about.html">ABOUT →</a>
 </footer>
 
-<script src="poems.js"></script>
-<script src="marker.js"></script>
 <script>
-document.getElementById("index").append(...POEMS.map(poem => buildPoemRow(poem)));
-
 // The lede uncovers itself while the reader holds still, and covers up again on a scroll.
 const lede = document.getElementById("lede");
 let ledeTimers = [];
