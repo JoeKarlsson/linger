@@ -181,7 +181,7 @@ a:hover, a:focus-visible { text-decoration: underline; text-underline-offset: 0.
 .waiting { padding-block: 9vh calc(10vh - 14px); border-bottom: var(--rule); }
 .waiting .lines { margin: 0 0 calc(2.4rem - 14px); font-size: clamp(1.4rem, 3.6vw, 2.6rem); }
 .waiting .mono { margin: 0; }
-.waiting .mono a { display: inline-block; padding-block: 14px; }
+.waiting .mono a { display: inline-block; min-height: 44px; padding-block: 14px; }
 .others-head { margin: 0; padding-block: 1.2rem; border-bottom: var(--rule); }
 .others .row-title { font-size: clamp(2rem, 6vw, 4.5rem); }
 
