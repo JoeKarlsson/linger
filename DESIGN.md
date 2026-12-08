@@ -47,18 +47,29 @@ Fonts are self-hosted woff2 in `fonts/` (SIL OFL, licenses alongside), Latin-1 s
 - **Stanza:** at least 92vh tall, content centered, `padding-block: 18vh`, so one stanza fills the screen. From 720px a 6rem numeral column sits beside the lines.
 - **About:** grid with a 12rem mono label column from 720px; readings are `6rem minmax(0, 1fr)` rows split by 1px rules.
 - **Fixed instruments:** the speed meter bottom right and the "slower." whisper centered at 18vh from the bottom, both on poem pages (`poem.html`).
-- **Breakpoints:** 520px (index rows) and 720px (padding, stanza numerals, about grid).
-- **Phone:** one column, numerals above the lines, 44px tap targets on bar and footer links under `(pointer: coarse)`, safe-area insets on every edge.
-- **2560 px:** the display word caps at 22rem and row titles at 6.5rem; poem lines stop at 24em, so long lines leave the right side empty.
+- **Screen sizes:** see Responsive behavior.
 
-## 5. Shapes and depth
+## 5. Responsive behavior
+
+One column at every width; type scales with `vw` clamps between a phone floor and a desktop cap rather than jumping at breakpoints.
+
+- **Breakpoints** (`style.css`):
+  - **520px and under** (`:175`): index rows drop to `2.25rem minmax(0, 1fr)` and the line count moves under the title.
+  - **720px and up**: side padding goes from `max(16px, safe-area inset)` to 40px (`:80`); stanzas gain the 6rem numeral column beside the lines (`:219`); About gets its 12rem label column (`:334`).
+  - **Fluid type**: home word `clamp(6rem, 30vw, 22rem)` (`:110`), poem title `clamp(3.5rem, 13vw, 11rem)` (`:127`), row titles `clamp(2.4rem, 9vw, 6.5rem)` (`:157`), poem lines `clamp(1.6rem, 4.4vw, 3.1rem)` (`:227`).
+  - Nothing is hidden or shown by width, and there is no menu: the top bar holds two links at every size.
+- **Phone (390 px) and 320 px:** one column, stanza numerals above the lines, safe-area insets on every edge (`viewport-fit=cover` on all four pages). Checked headless (Playwright, 2026-12-08) on home, About, 404 and two poems (`the-lake`, the longest slug `four-hundred-miles`): no sideways scroll at 320, 390, 1440 or 2560 px.
+- **Wide (2560 px):** no max width; the type caps (22rem home word, 6.5rem rows) stop growing, poem lines stop at 24em (`:231`) and About prose at 62ch (`:340`), so the right side stays empty paper.
+- **Touch:** bar and footer links are 24px tall for a mouse and 44 by 44px under `(pointer: coarse)` (`:295`, `:298`); the 404's keep-reading link is held to 44px (`:184`). Index rows and "next poem" are full-width blocks well over 44px. Inline links in About prose are text height (20px), which WCAG 2.5.8 exempts. Hover inversion on rows is not gated by `(hover: hover)`, so a tapped row may stay inverted until the next page loads. Dwell reveal reads scroll speed, so it works the same with touch scrolling.
+
+## 6. Shapes and depth
 
 - **Corners:** none anywhere.
 - **Borders:** 2px `--fg` rules between sections; 1px `--fg` between About readings and around the speed meter.
 - **Shadows:** none.
 - **Marker bars:** each hidden word's `::before` overhangs it by 0.2em on each side so neighbors join into one stroke, sits from 0.14em below the top with a random vertical offset up to ±0.04em (`--oy`, `marker.js`), and is filled with `--fg` plus the grain.
 
-## 6. Components
+## 7. Components
 
 ### Links and nav
 
@@ -89,7 +100,7 @@ Poem lines reveal by dwell time (`poem.html`): a line in view gathers time below
 
 There are no buttons or form inputs on the site.
 
-## 7. Motion
+## 8. Motion
 
 - Marker reveal: `clip-path` in `steps(6, end)` over 0.6s, each word delayed by a random `--d` up to 1.4s. Cover: `steps(4, end)` over 0.3s. Stepped on purpose, like stop motion; never a smooth fade.
 - Boil: every marker bar on screen shifts by up to 1px in x and y every 125ms (about 8 fps) while the tab is visible (`marker.js`).
@@ -97,7 +108,7 @@ There are no buttons or form inputs on the site.
 - Never animates: layout, the rules, titles and the hover inversion (instant).
 - Reduced motion: the boil never starts (`marker.js`), and reveal, cover and whisper transitions drop to 0.01s with no delay (`style.css`). Words still reveal by dwell time.
 
-## 8. Do's and don'ts
+## 9. Do's and don'ts
 
 From `DECISIONS.md`:
 
@@ -115,15 +126,16 @@ From the code:
 - Keep `font-display: optional` with preloads and the per-weight subsets; `tests/font-budget.test.mjs` and `tests/layout-shift.test.mjs` guard them.
 - Build marked lines through `buildMarkedLine` in `marker.js` so every page shares the marker.
 
-## 9. Example prompts
+## 10. Example prompts
 
 1. "Add a poem to `poems.js` with `^` for pause words and `~` for linger words, then add its `poem.html?p=<slug>` line to `sitemap.xml` and its `.row` to the static list in `404.html`. No style changes."
 2. "Add a section to `about.html`: a `.about.wrap` grid with a `.label.mono` caps label in the 12rem column and `.prose` (Archivo 400, 1.15rem, line height 1.6, max 62ch) beside it, separated by the 2px `--fg` rule."
 3. "Add a mono instrument to the poem page's top bar: IBM Plex Mono 500, 12px caps, 0.08em tracking, black on white (white on black in dark mode), 24px tall for a mouse and 44px under `(pointer: coarse)`."
 
-## 10. Known gaps
+## 11. Known gaps
 
 - No pressed (`:active`) style on any link or row.
+- Row and "next poem" hover inversion is not limited to `(hover: hover)`, so it can stick after a tap on a phone.
 - The index rows and "next poem" block drop the focus outline and rely on inversion alone; that is visible, but it means focus and hover look the same.
 - Words under marker are `color: transparent` but still in the DOM, so screen readers read the whole poem regardless of dwell; whether that is intended is not recorded in `DECISIONS.md`.
 - The social card (`og.png`) and the 404's random-poem script are described only by their verdict, not their exact values.
