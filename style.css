@@ -142,13 +142,21 @@ a:hover, a:focus-visible { text-decoration: underline; text-underline-offset: 0.
   padding-block: 1.4rem;
   border-bottom: var(--rule);
 }
-.row:hover, .row:focus-visible {
+.row:hover, .row:focus-visible { text-decoration: none; outline: none; }
+/* Inverts on keyboard focus always, on hover only where a pointer can hover, so a tapped row never stays inverted on a phone */
+.row:focus-visible {
   --surface: var(--fg);
   --ink: var(--bg);
   background: var(--fg);
   color: var(--bg);
-  text-decoration: none;
-  outline: none;
+}
+@media (hover: hover) {
+  .row:hover {
+    --surface: var(--fg);
+    --ink: var(--bg);
+    background: var(--fg);
+    color: var(--bg);
+  }
 }
 .row-title {
   min-width: 0;
@@ -167,10 +175,17 @@ a:hover, a:focus-visible { text-decoration: underline; text-underline-offset: 0.
   font-stretch: 100%;
   line-height: 1.35;
 }
-.row:hover .w[data-l], .row:focus-visible .w[data-l] { color: inherit; transition: color 0s linear var(--d, 0s); }
-.row:hover .w[data-l]::before, .row:focus-visible .w[data-l]::before {
+.row:focus-visible .w[data-l] { color: inherit; transition: color 0s linear var(--d, 0s); }
+.row:focus-visible .w[data-l]::before {
   clip-path: inset(0 0 0 100%);
   transition: clip-path 0.6s steps(6, end) var(--d, 0s);
+}
+@media (hover: hover) {
+  .row:hover .w[data-l] { color: inherit; transition: color 0s linear var(--d, 0s); }
+  .row:hover .w[data-l]::before {
+    clip-path: inset(0 0 0 100%);
+    transition: clip-path 0.6s steps(6, end) var(--d, 0s);
+  }
 }
 @media (max-width: 520px) {
   .row { grid-template-columns: 2.25rem minmax(0, 1fr); }
@@ -192,11 +207,10 @@ a:hover, a:focus-visible { text-decoration: underline; text-underline-offset: 0.
   padding-block: 2rem 2.5rem;
   border-top: var(--rule);
 }
-.next:hover, .next:focus-visible {
-  background: var(--fg);
-  color: var(--bg);
-  text-decoration: none;
-  outline: none;
+.next:hover, .next:focus-visible { text-decoration: none; outline: none; }
+.next:focus-visible { background: var(--fg); color: var(--bg); }
+@media (hover: hover) {
+  .next:hover { background: var(--fg); color: var(--bg); }
 }
 .next-title {
   font-weight: 900;

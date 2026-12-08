@@ -54,13 +54,13 @@ Fonts are self-hosted woff2 in `fonts/` (SIL OFL, licenses alongside), Latin-1 s
 One column at every width; type scales with `vw` clamps between a phone floor and a desktop cap rather than jumping at breakpoints.
 
 - **Breakpoints** (`style.css`):
-  - **520px and under** (`:175`): index rows drop to `2.25rem minmax(0, 1fr)` and the line count moves under the title.
-  - **720px and up**: side padding goes from `max(16px, safe-area inset)` to 40px (`:80`); stanzas gain the 6rem numeral column beside the lines (`:219`); About gets its 12rem label column (`:334`).
-  - **Fluid type**: home word `clamp(6rem, 30vw, 22rem)` (`:110`), poem title `clamp(3.5rem, 13vw, 11rem)` (`:127`), row titles `clamp(2.4rem, 9vw, 6.5rem)` (`:157`), poem lines `clamp(1.6rem, 4.4vw, 3.1rem)` (`:227`).
+  - **520px and under** (`:190`): index rows drop to `2.25rem minmax(0, 1fr)` and the line count moves under the title.
+  - **720px and up**: side padding goes from `max(16px, safe-area inset)` to 40px (`:80`); stanzas gain the 6rem numeral column beside the lines (`:233`); About gets its 12rem label column (`:348`).
+  - **Fluid type**: home word `clamp(6rem, 30vw, 22rem)` (`:110`), poem title `clamp(3.5rem, 13vw, 11rem)` (`:127`), row titles `clamp(2.4rem, 9vw, 6.5rem)` (`:165`), poem lines `clamp(1.6rem, 4.4vw, 3.1rem)` (`:241`).
   - Nothing is hidden or shown by width, and there is no menu: the top bar holds two links at every size.
 - **Phone (390 px) and 320 px:** one column, stanza numerals above the lines, safe-area insets on every edge (`viewport-fit=cover` on all four pages). Checked headless (Playwright, 2026-12-08) on home, About, 404 and two poems (`the-lake`, the longest slug `four-hundred-miles`): no sideways scroll at 320, 390, 1440 or 2560 px.
-- **Wide (2560 px):** no max width; the type caps (22rem home word, 6.5rem rows) stop growing, poem lines stop at 24em (`:231`) and About prose at 62ch (`:340`), so the right side stays empty paper.
-- **Touch:** bar and footer links are 24px tall for a mouse and 44 by 44px under `(pointer: coarse)` (`:295`, `:298`); the 404's keep-reading link is held to 44px (`:184`). Index rows and "next poem" are full-width blocks well over 44px. Inline links in About prose are text height (20px), which WCAG 2.5.8 exempts. Hover inversion on rows is not gated by `(hover: hover)`, so a tapped row may stay inverted until the next page loads. Dwell reveal reads scroll speed, so it works the same with touch scrolling.
+- **Wide (2560 px):** no max width; the type caps (22rem home word, 6.5rem rows) stop growing, poem lines stop at 24em (`:245`) and About prose at 62ch (`:354`), so the right side stays empty paper.
+- **Touch:** bar and footer links are 24px tall for a mouse and 44 by 44px under `(pointer: coarse)` (`:309`, `:312`); the 404's keep-reading link is held to 44px (`:199`). Index rows and "next poem" are full-width blocks well over 44px. Inline links in About prose are text height (20px), which WCAG 2.5.8 exempts. Row and "next poem" inversion on hover sits inside `(hover: hover)` (`:153`, `:183`, `:212`), so a tapped row never stays inverted on a phone; keyboard focus inverts them on every device (`tests/touch-hover.test.mjs`). Dwell reveal reads scroll speed, so it works the same with touch scrolling.
 
 ## 6. Shapes and depth
 
@@ -76,8 +76,8 @@ One column at every width; type scales with `vw` clamps between a phone floor an
 | Variant | Rest | Hover | Pressed | Keyboard focus | Disabled |
 | --- | --- | --- | --- | --- | --- |
 | Text link (bar, footer, prose) | inherits color, no underline; mono caps in bar and footer | underline, offset 0.2em | not styled | underline plus 2px `--fg` outline, 3px offset | n/a |
-| Index row (`.row`) | ruled row, first line under marker | whole row inverts; first-line marker wipes off in 6 steps over 0.6s | not styled | same as hover, no outline | n/a |
-| Next poem (`.next`) | ruled block, mono label, condensed title with " →" | whole block inverts | not styled | same as hover, no outline | n/a |
+| Index row (`.row`) | ruled row, first line under marker | whole row inverts (only under `(hover: hover)`); first-line marker wipes off in 6 steps over 0.6s | not styled | same as hover, no outline | n/a |
+| Next poem (`.next`) | ruled block, mono label, condensed title with " →" | whole block inverts (only under `(hover: hover)`) | not styled | same as hover, no outline | n/a |
 
 ### Marked words
 
@@ -135,7 +135,6 @@ From the code:
 ## 11. Known gaps
 
 - No pressed (`:active`) style on any link or row.
-- Row and "next poem" hover inversion is not limited to `(hover: hover)`, so it can stick after a tap on a phone.
 - The index rows and "next poem" block drop the focus outline and rely on inversion alone; that is visible, but it means focus and hover look the same.
 - Words under marker are `color: transparent` but still in the DOM, so screen readers read the whole poem regardless of dwell; whether that is intended is not recorded in `DECISIONS.md`.
 - The social card (`og.png`) and the 404's random-poem script are described only by their verdict, not their exact values.
