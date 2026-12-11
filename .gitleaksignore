@@ -1,0 +1,2 @@
+# The IndexNow key is public by design: IndexNow reads it from bb165afadb1ced78a59aac24354a97e2.txt at the site root.
+1820aa7501f87a281028a7bfa0baaeb5613141b4:.github/workflows/indexnow.yml:generic-api-key:18
