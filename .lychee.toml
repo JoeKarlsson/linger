@@ -1,0 +1,6 @@
+# Links to other sites only: the tests in tests/ already check this site's own pages.
+scheme = ["https", "http"]
+exclude_path = ["node_modules", ".mockups", "tests"]
+max_concurrency = 8
+max_retries = 3
+retry_wait_time = 5
