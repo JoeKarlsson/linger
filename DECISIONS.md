@@ -2,6 +2,14 @@
 
 Design verdicts Joe gave, newest first. Read before changing the look.
 
+## 2026-12-16: the poems stay out of AI training
+
+robots.txt keeps the AI training crawlers (GPTBot, ClaudeBot, Google-Extended,
+Applebot-Extended, Amazonbot, meta-externalagent, Bytespider, CCBot) off the whole site, and
+the pages carry `noai, noimageai` and a TDMRep reservation (meta and `/.well-known/tdmrep.json`).
+Search crawlers still index the poems. Joe said yes to giving the poems the same opt-out as his
+reviews on joekarlsson.com.
+
 ## 2026-12-04: the 404 page, C
 
 The 404 shows one poem picked at random on each visit: its first stanza sits under marker
